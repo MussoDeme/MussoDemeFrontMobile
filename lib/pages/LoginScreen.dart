@@ -170,7 +170,7 @@ Widget _buildImagePlaceholder() {
     ),
     child: ClipRRect( // Utilisez ClipRRect pour s'assurer que l'image est bien arrondie
       borderRadius: BorderRadius.circular(15.0),
-      child: Container(
+      child: SizedBox(
         height: 150, // Hauteur de l'image
         width: double.infinity, // Occupe toute la largeur disponible
         // --- REMPLACEMENT DU CODE DE SIMULATION PAR L'IMAGE RÉELLE ---

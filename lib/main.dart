@@ -6,13 +6,14 @@ import 'package:musso_deme_app/pages/InscriptionScreen.dart';
 import 'package:musso_deme_app/pages/LoginScreen.dart';
 import 'package:musso_deme_app/pages/ChildrenRightsScreen.dart';
 import 'package:musso_deme_app/pages/NewMomsAdviceScreen.dart';
-import 'package:musso_deme_app/pages/NutritionScreen.dart';
 
 void main() {
   runApp(MyApp());
 }
 
 class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -21,7 +22,7 @@ class MyApp extends StatelessWidget {
         primarySwatch: Colors.blue,
       ),
       debugShowCheckedModeBanner: false, 
-      initialRoute: '/HomeScreen',
+      initialRoute: '/Connexion',
       routes: {
         '/Connexion': (context) => LoginScreen(),
         '/InscriptionScreen': (context) => InscriptionScreen(),

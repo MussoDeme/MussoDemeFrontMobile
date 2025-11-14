@@ -173,7 +173,7 @@ class _WomenRightsScreenState extends State<WomenRightsScreen> {
                         });
                       },
                     );
-                  }).toList(),
+                  }),
                 ],
               ),
             ),

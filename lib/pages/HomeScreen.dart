@@ -5,6 +5,7 @@ import 'package:musso_deme_app/pages/NewMomsAdviceScreen.dart';
 import 'package:musso_deme_app/pages/FinancialAidScreen.dart';
 import 'package:musso_deme_app/pages/RuralMarketScreen.dart';
 import 'package:musso_deme_app/pages/Formations.dart';
+import 'package:musso_deme_app/pages/cooperative_page.dart';
 
 // --- Définition des couleurs principales ---
 const Color primaryViolet = Color(0xFF491B6D);
@@ -166,6 +167,9 @@ class _HomeScreenState extends State<HomeScreen> {
                             break;
                           case 'Formations':
                             Navigator.push(context, MaterialPageRoute(builder: (_) => const FormationVideosPage()));
+                            break;
+                          case 'Coopératives':
+                            Navigator.push(context, MaterialPageRoute(builder: (_) => const CooperativePage()));
                             break;
                           default:
                             Navigator.push(

@@ -179,7 +179,7 @@ class _ChildrenRightsScreenState extends State<ChildrenRightsScreen> {
                         });
                       },
                     );
-                  }).toList(),
+                  }),
                 ],
               ),
             ),

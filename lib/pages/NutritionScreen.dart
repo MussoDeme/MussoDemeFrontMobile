@@ -6,7 +6,7 @@ const Color lightViolet = Color(0xFFEAE1F4);
 const Color neutralWhite = Colors.white;
 
 class NutritionScreen extends StatefulWidget {
-  const NutritionScreen({Key? key}) : super(key: key);
+  const NutritionScreen({super.key});
 
   @override
   State<NutritionScreen> createState() => _NutritionScreenState();

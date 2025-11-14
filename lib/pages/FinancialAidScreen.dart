@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+// NOTE: Assurez-vous d'avoir cet import, l'écran d'appel doit être défini ici.
+import 'appel_screen.dart'; 
 
 // --- Définition des couleurs de la Charte Graphique ---
 const Color primaryViolet = Color(0xFF491B6D);
@@ -21,6 +23,42 @@ class FinancialInstitutionCard extends StatelessWidget {
     required this.details,
     required this.rate,
   });
+
+  // Helper pour construire les boutons textuels (Écouter et Voir plus)
+  Widget _buildActionButton({
+    required String label,
+    required VoidCallback onTap,
+    required bool isPrimary,
+    IconData? icon,
+  }) {
+    return InkWell(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
+        decoration: BoxDecoration(
+          color: isPrimary ? primaryViolet : lightGrey,
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            if (icon != null) ...[
+              Icon(icon, color: isPrimary ? neutralWhite : primaryViolet, size: 20),
+              const SizedBox(width: 5),
+            ],
+            Text(
+              label,
+              style: TextStyle(
+                color: isPrimary ? neutralWhite : primaryViolet,
+                fontWeight: FontWeight.bold,
+                fontSize: 14,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -55,7 +93,7 @@ class FinancialInstitutionCard extends StatelessWidget {
                 ),
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(10),
-                  // Utilisation d'un widget Image.network pour le logo (avec un fallback simple)
+                  // Utilisation d'un widget Image.asset pour le logo (avec un fallback simple)
                   child: Image.asset(
                     logoUrl,
                     fit: BoxFit.cover,
@@ -142,47 +180,20 @@ class FinancialInstitutionCard extends StatelessWidget {
               // Icône Téléphoner (Contact)
               IconButton(
                 icon: const Icon(Icons.call_outlined, color: darkGrey, size: 28),
-                onPressed: () { /* Action Téléphoner */ },
+                // *** ACTION MODIFIÉE ICI ***
+                onPressed: () {
+                  // Navigue vers l'écran AppelScreen
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const AppelScreen(),
+                    ),
+                  );
+                },
               ),
             ],
           ),
         ],
-      ),
-    );
-  }
-
-  // Helper pour construire les boutons textuels (Écouter et Voir plus)
-  Widget _buildActionButton({
-    required String label,
-    required VoidCallback onTap,
-    required bool isPrimary,
-    IconData? icon,
-  }) {
-    return InkWell(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
-        decoration: BoxDecoration(
-          color: isPrimary ? primaryViolet : lightGrey,
-          borderRadius: BorderRadius.circular(20),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            if (icon != null) ...[
-              Icon(icon, color: isPrimary ? neutralWhite : primaryViolet, size: 20),
-              const SizedBox(width: 5),
-            ],
-            Text(
-              label,
-              style: TextStyle(
-                color: isPrimary ? neutralWhite : primaryViolet,
-                fontWeight: FontWeight.bold,
-                fontSize: 14,
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }

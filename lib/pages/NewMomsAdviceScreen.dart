@@ -177,7 +177,7 @@ class _NewMomsAdviceScreenState extends State<NewMomsAdviceScreen> {
                         });
                       },
                     );
-                  }).toList(),
+                  }),
                 ],
               ),
             ),

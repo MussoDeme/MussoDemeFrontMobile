@@ -12,6 +12,8 @@ const Color lightGrey = Color(0xFFF0F0F0);
 const Color darkGrey = Color(0xFF707070);
 
 class RuralMarketScreen extends StatelessWidget {
+  const RuralMarketScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -229,7 +231,7 @@ class ProductCard extends StatelessWidget {
   final String name;
   final String price;
 
-  const ProductCard({
+  const ProductCard({super.key, 
     required this.imagePath,
     required this.name,
     required this.price,
